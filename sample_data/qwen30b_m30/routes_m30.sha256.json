@@ -1,0 +1,83 @@
+{
+ "model": "qwen30b",
+ "arrays": {
+  "cal": {
+   "sha256": "f6c670fce0b99b1bb762c1301c5446ef68477de5fa302f059bd107c888efc075",
+   "shape": [
+    160,
+    128,
+    48,
+    8
+   ],
+   "dtype": "int16"
+  },
+  "cal_plen": {
+   "sha256": "2cf7deef95112f878879cb86679feb3981d9304302548c549d10d719d66e0aa2",
+   "shape": [
+    160
+   ],
+   "dtype": "int32"
+  },
+  "cal_prompt": {
+   "sha256": "eaacaf4f950d1bdaf625bf39a056f1ea599def445bbdb25bf16856023cd3b730",
+   "shape": [
+    160,
+    48,
+    128
+   ],
+   "dtype": "int32"
+  },
+  "hold": {
+   "sha256": "fc1046ea994a7481cfdbede4b4fdf74a07eb94c9b11464c4fa20fe22b5c9d089",
+   "shape": [
+    32,
+    128,
+    48,
+    8
+   ],
+   "dtype": "int16"
+  },
+  "hold_plen": {
+   "sha256": "0834f80de4df19cc68c226e307bd2514e6a25a23e5fcc467cf73713c50dc39d5",
+   "shape": [
+    32
+   ],
+   "dtype": "int32"
+  },
+  "hold_prompt": {
+   "sha256": "9ef0986f58578f8bf4a8ca47305cbb3a2de298224b7e25624b0d8edb89fbb863",
+   "shape": [
+    32,
+    48,
+    128
+   ],
+   "dtype": "int32"
+  },
+  "val": {
+   "sha256": "9af5efce8de55c733d7935ac41e69bcf14a23c18d6322498eccf2fdbba3153ea",
+   "shape": [
+    64,
+    128,
+    48,
+    8
+   ],
+   "dtype": "int16"
+  },
+  "val_plen": {
+   "sha256": "ff4154aba6d9ba745bcf67a06b7d5ed3135527c893909aa97594f0d64e77b465",
+   "shape": [
+    64
+   ],
+   "dtype": "int32"
+  },
+  "val_prompt": {
+   "sha256": "e5b91a70ab1024f07660ff761f91b7e18f6f1b1124798fa720b52cca2c9510a3",
+   "shape": [
+    64,
+    48,
+    128
+   ],
+   "dtype": "int32"
+  }
+ }
+}

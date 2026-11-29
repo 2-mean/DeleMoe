@@ -1,0 +1,64 @@
+{
+ "date": "2026-11-05",
+ "erd": {
+  "b_star": -0.8456314411588592,
+  "derivation": "Shipped erd = wm_causal.json k=1, fitted by train_stats.rows(cal, q, range(24), k=1, every=2, neg_ratio=3) on the v1 calibration routes (diagnostics/persistent-cache-20260913/routes.npz). At each anchor every positive (candidate page used in token t) is kept and negatives are subsampled uniformly to min(neg, 3*max(pos,1)), independently of the features. Pooled over the fit, a negative is kept with probability r = kept/neg, so the fitted odds are the natural odds / r and the prior-shift (Bayes) correction of the logit is z_nat = z_fit + log r. b* = log r (a* = 1).",
+  "counts": {
+   "pos": 1061839,
+   "neg": 7352363,
+   "kept": 3156268,
+   "anchors": 1512,
+   "capped": 1437,
+   "slogr_w": -3387142.8869166085
+  },
+  "r_pooled": 0.42928620363276404,
+  "natural_pos_rate": 0.12619604330868214,
+  "fitted_pos_rate": 0.25173353829099165,
+  "check_vs_wm_causal": {
+   "rows": 4218107,
+   "rows_wm": 4218107,
+   "pos_rate": 0.25173353829099165,
+   "pos_rate_wm": 0.25173353829099165
+  },
+  "per_row_weighted_mean_log_r": -0.8030007031392539,
+  "note": "r varies per anchor (capped anchors only); b* uses the pooled r as the model was fitted on the pooled rows; per_row_weighted_mean_log_r is shown for comparison only."
+ },
+ "pbc": {
+  "b_star": 0.0,
+  "derivation": "PbC models (erdL = B3L, erd-pbcp = pbcP, erd-pbce = pbcE) are fitted at the natural class rate: pbc_stats.extract_rows keeps a row iff U < rates[bucket] with U ~ uniform drawn per page before the label is looked at (keep = U < rates[bk]); a per-bucket rate independent of the label leaves each per-bucket model's class prior unchanged, so no prior-shift correction applies: b* = 0. (pbc_stats doc: 'natural class rate, bucket >= 2 uniformly subsampled'.) Bagging averages the two folds' logits (sigmoid((zA + zB)/2)), not a prior shift.",
+  "code_lines": [
+   "pbc_stats.py extract_rows: U = rng.random(P); keep = U < rates[bk]",
+   "pbc_stats.py doc: natural class rate, bucket >= 2 uniformly subsampled"
+  ]
+ },
+ "sweep": {
+  "a": [
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0
+  ],
+  "b_offsets": [
+   -2.0,
+   -1.0,
+   0.0,
+   1.0,
+   2.0
+  ],
+  "erd_b": [
+   -2.8456314411588592,
+   -1.8456314411588592,
+   -0.8456314411588592,
+   0.15436855884114076,
+   1.1543685588411408
+  ],
+  "pbc_b": [
+   -2.0,
+   -1.0,
+   0.0,
+   1.0,
+   2.0
+  ]
+ }
+}

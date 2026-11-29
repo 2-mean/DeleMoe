@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# smoke test output
+smoke_out/
+
+# copies placed by scripts/smoke_test.py (originals live in sample_data/)
+diagnostics/flowsim/data/
+diagnostics/persistent-cache-20260913/
+
+# simulator outputs and caches (rebuilt by the code)
+diagnostics/flowsim/out/*
+!diagnostics/flowsim/out/k2.json
+diagnostics/flowsim/models/
+*.jsonl
+!diagnostics/flowsim/out_v2/m30/stage1_smoke.jsonl
+*.log
+*.npy
+*.pt
+*.safetensors
+
+# large route files and traces: never in git (see README)
+*.npz
+!sample_data/**/*.npz
+*.parquet
+
+# local-only folders of the working tree
+diagnostics/flowsim/fig/
+diagnostics/flowsim/fig_key/
+diagnostics/flowsim/paper/
+diagnostics/flowsim/stage_review*/
+*.before_*
+
+example_*.jsonl
